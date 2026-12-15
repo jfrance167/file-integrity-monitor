@@ -451,6 +451,11 @@ def create_baseline(
     hmac_key: bytes | None = None,
     key_path: Path | None = None,
 ) -> dict[str, object]:
+    if key_path is not None and (
+        baseline_path.resolve() == key_path.resolve()
+        or (baseline_path.exists() and baseline_path.samefile(key_path))
+    ):
+        raise ValueError("baseline must not replace the signing key, even with --force")
     if baseline_path.exists() and not force:
         raise ValueError(
             f"baseline already exists: {baseline_path}; use --force to replace it"

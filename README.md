@@ -67,6 +67,8 @@ An existing baseline is never replaced unless `--force` is supplied.
 
 ## Protect the baseline with HMAC
 
+Use separate files for the baseline and the signing key. Even with `--force`, the command rejects a baseline that aliases the key and exits with status 2.
+
 A normal JSON baseline can be replaced by anyone who can write to it. Generate
 a random secret key, store it separately with restrictive permissions, and use
 the same key for creation and verification:
